@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qurilmani o'chirishni tasdiqlash</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card border-0 shadow rounded-3 text-center p-4">
+                <div class="card-body">
+                    <div class="text-danger mb-3">
+                        <span style="font-size: 50px;">⚠️</span>
+                    </div>
+                    <h4 class="card-title fw-bold text-dark mb-3">Haqiqatdan ham o'chirmoqchimisiz?</h4>
+                    <p class="text-muted mb-4">
+                        Do'kon bazasidan <strong>{{ phone.brand }} {{ phone.name }}</strong> modeli butunlay o'chib ketadi. Bu amalni ortga qaytarib bo'lmaydi!
+                    </p>
+                    
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-danger py-2 fw-bold">Ha, o'chirilsin</button>
+                            <a href="{% url 'phone_list' %}" class="btn btn-outline-secondary py-2">Yo'q, qolsin</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
